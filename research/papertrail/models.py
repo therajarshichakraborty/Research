@@ -24,3 +24,25 @@ class Paper:
     def from_dict(cls, data: dict) -> "Paper":
         known = set(cls.__dataclass_fields__)
         return cls(**{k: v for k, v in data.items() if k in known})
+
+    def __post_init__(self) -> None:
+        if not self.key:
+            self.key = make_key(self.authors, self.year, self.title)
+
+
+_STOPWORDS = {"a", "an", "the", "on", "of", "for", "and", "in", "to", "is", "are"}
+
+
+def make_key(authors: list[str], year: int | None, title: str) -> str:
+    """Build a citation key like ``vaswani2017attention``."""
+    surname = "anon"
+    if authors:
+        first = authors[0].strip()
+        if "," in first:
+            surname = first.split(",")[0]
+        elif first.split():
+            surname = first.split()[-1]
+    surname = re.sub(r"[^a-z]", "", surname.lower()) or "anon"
+    words = [w for w in re.findall(r"[a-z0-9]+", title.lower()) if w not in _STOPWORDS]
+    word = words[0] if words else "untitled"
+    return f"{surname}{year or ''}{word}"
