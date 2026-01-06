@@ -30,3 +30,45 @@ def parse_entries(text: str) -> list[dict]:
             "body": text[match.end(): end - 1],
         })
     return entries
+
+
+def _read_value(body: str, i: int) -> tuple[str, int]:
+    """Read a field value starting at ``body[i]``; return (value, next_index)."""
+    while i < len(body) and body[i].isspace():
+        i += 1
+    if i >= len(body):
+        return "", i
+    if body[i] == "{":
+        depth, j = 1, i + 1
+        while j < len(body) and depth:
+            if body[j] == "{":
+                depth += 1
+            elif body[j] == "}":
+                depth -= 1
+            j += 1
+        return body[i + 1: j - 1], j
+    if body[i] == '"':
+        j = body.find('"', i + 1)
+        j = len(body) if j == -1 else j
+        return body[i + 1: j], j + 1
+    j = i
+    while j < len(body) and body[j] not in ",\n":
+        j += 1
+    return body[i:j].strip(), j
+
+
+_FIELD_NAME = re.compile(r"\s*,?\s*([A-Za-z_-]+)\s*=")
+
+
+def parse_fields(body: str) -> dict[str, str]:
+    """Parse ``name = value`` pairs from an entry body."""
+    fields: dict[str, str] = {}
+    i = 0
+    while True:
+        m = _FIELD_NAME.match(body, i)
+        if not m:
+            break
+        value, i = _read_value(body, m.end())
+        clean = value.replace("{", "").replace("}", "")
+        fields[m.group(1).lower()] = " ".join(clean.split())
+    return fields
