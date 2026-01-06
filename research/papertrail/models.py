@@ -16,3 +16,11 @@ class Paper:
     abstract: str = ""
     tags: list[str] = field(default_factory=list)
     key: str = ""
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Paper":
+        known = set(cls.__dataclass_fields__)
+        return cls(**{k: v for k, v in data.items() if k in known})
