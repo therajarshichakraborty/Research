@@ -97,3 +97,20 @@ def entry_to_paper(entry: dict) -> Paper:
 
 def load_bibtex(text: str) -> list[Paper]:
     return [entry_to_paper(e) for e in parse_entries(text)]
+
+
+def paper_to_bibtex(paper: Paper, entry_type: str = "article") -> str:
+    lines = [f"@{entry_type}{{{paper.key},"]
+    fields = [
+        ("title", paper.title),
+        ("author", " and ".join(paper.authors)),
+        ("year", str(paper.year) if paper.year else ""),
+        ("journal", paper.venue),
+        ("doi", paper.doi),
+        ("url", paper.url),
+    ]
+    for name, value in fields:
+        if value:
+            lines.append(f"  {name} = {{{value}}},")
+    lines.append("}")
+    return "\n".join(lines)
