@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import re
 
+from .models import Paper
+
 _ENTRY_START = re.compile(r"@(\w+)\s*\{\s*([^,\s]*)\s*,", re.MULTILINE)
 
 
@@ -72,3 +74,26 @@ def parse_fields(body: str) -> dict[str, str]:
         clean = value.replace("{", "").replace("}", "")
         fields[m.group(1).lower()] = " ".join(clean.split())
     return fields
+
+
+def _split_authors(raw: str) -> list[str]:
+    return [a.strip() for a in re.split(r"\s+and\s+", raw) if a.strip()]
+
+
+def entry_to_paper(entry: dict) -> Paper:
+    f = parse_fields(entry["body"])
+    year = f.get("year", "")
+    return Paper(
+        title=f.get("title", ""),
+        authors=_split_authors(f.get("author", "")),
+        year=int(year) if year.isdigit() else None,
+        venue=f.get("journal") or f.get("booktitle") or "",
+        doi=f.get("doi", ""),
+        url=f.get("url", ""),
+        abstract=f.get("abstract", ""),
+        key=entry["key"],
+    )
+
+
+def load_bibtex(text: str) -> list[Paper]:
+    return [entry_to_paper(e) for e in parse_entries(text)]
