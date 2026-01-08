@@ -12,6 +12,31 @@ It contains:
 - Build intuition for the core ideas behind modern deep learning, from word2vec to LLM alignment.
 - Keep the tooling tiny: plain files, plain Python, no database.
 
+## Installation
+
+Everything lives in the [`research/`](research) folder.
+
+```bash
+git clone <this-repo-url>
+cd <repo>/research
+pip install -e ".[dev]"
+pytest -q          # run the tests
+```
+
+Requires Python 3.9+. papertrail has no runtime dependencies.
+
+## Reading log (8 papers)
+
+| # | Paper | Year | Topics |
+|---|---|---|---|
+| 1 | [Efficient Estimation of Word Representations in Vector Space](research/notes/papers/mikolov2013efficient.md) | 2013 | nlp, embeddings |
+| 2 | [Sequence to Sequence Learning with Neural Networks](research/notes/papers/sutskever2014sequence.md) | 2014 | nlp, rnn |
+| 3 | [Neural Machine Translation by Jointly Learning to Align and Translate](research/notes/papers/bahdanau2015neural.md) | 2015 | nlp, attention |
+| 4 | [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](research/notes/papers/srivastava2014dropout.md) | 2014 | optimization, regularization |
+| 5 | [Adam: A Method for Stochastic Optimization](research/notes/papers/kingma2015adam.md) | 2015 | optimization |
+| 6 | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](research/notes/papers/ioffe2015batch.md) | 2015 | optimization, normalization |
+| 7 | [Layer Normalization](research/notes/papers/ba2016layer.md) | 2016 | optimization, normalization |
+| 8 | [Deep Residual Learning for Image Recognition](research/notes/papers/he2016deep.md) | 2016 | vision, architecture |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
