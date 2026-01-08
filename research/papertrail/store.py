@@ -24,3 +24,22 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {"version": 1, "papers": [p.to_dict() for p in self.papers.values()]}
         self.path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    def add(self, paper: Paper) -> bool:
+        """Add a paper; return False if it is already in the library."""
+        if paper.key in self.papers:
+            return False
+        self.papers[paper.key] = paper
+        return True
+
+    def get(self, key: str) -> Paper | None:
+        return self.papers.get(key)
+
+    def remove(self, key: str) -> bool:
+        return self.papers.pop(key, None) is not None
+
+    def __len__(self) -> int:
+        return len(self.papers)
+
+    def __iter__(self):
+        return iter(sorted(self.papers.values(), key=lambda p: (p.year or 0, p.key)))
