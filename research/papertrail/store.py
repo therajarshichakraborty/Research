@@ -43,3 +43,14 @@ class Store:
 
     def __iter__(self):
         return iter(sorted(self.papers.values(), key=lambda p: (p.year or 0, p.key)))
+
+    def search(self, query: str) -> list[Paper]:
+        terms = query.lower().split()
+        results = []
+        for paper in self:
+            haystack = " ".join(
+                [paper.title, " ".join(paper.authors), paper.abstract, paper.venue]
+            ).lower()
+            if all(t in haystack for t in terms):
+                results.append(paper)
+        return results
