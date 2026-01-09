@@ -54,3 +54,13 @@ class Store:
             if all(t in haystack for t in terms):
                 results.append(paper)
         return results
+
+    def with_tag(self, tag: str) -> list[Paper]:
+        return [p for p in self if tag in p.tags]
+
+    def all_tags(self) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for paper in self:
+            for tag in paper.tags:
+                counts[tag] = counts.get(tag, 0) + 1
+        return dict(sorted(counts.items()))
