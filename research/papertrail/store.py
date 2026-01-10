@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from .models import Paper
@@ -23,7 +24,9 @@ class Store:
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {"version": 1, "papers": [p.to_dict() for p in self.papers.values()]}
-        self.path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        tmp = self.path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        os.replace(tmp, self.path)
 
     def add(self, paper: Paper) -> bool:
         """Add a paper; return False if it is already in the library."""
