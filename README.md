@@ -25,7 +25,7 @@ pytest -q          # run the tests
 
 Requires Python 3.9+. papertrail has no runtime dependencies.
 
-## Reading log (8 papers)
+## Reading log (12 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -37,6 +37,10 @@ Requires Python 3.9+. papertrail has no runtime dependencies.
 | 6 | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](research/notes/papers/ioffe2015batch.md) | 2015 | optimization, normalization |
 | 7 | [Layer Normalization](research/notes/papers/ba2016layer.md) | 2016 | optimization, normalization |
 | 8 | [Deep Residual Learning for Image Recognition](research/notes/papers/he2016deep.md) | 2016 | vision, architecture |
+| 9 | [Generative Adversarial Nets](research/notes/papers/goodfellow2014generative.md) | 2014 | generative |
+| 10 | [Auto-Encoding Variational Bayes](research/notes/papers/kingma2014auto.md) | 2014 | generative |
+| 11 | [U-Net: Convolutional Networks for Biomedical Image Segmentation](research/notes/papers/ronneberger2015unet.md) | 2015 | vision, architecture |
+| 12 | [Attention Is All You Need](research/notes/papers/vaswani2017attention.md) | 2017 | nlp, transformers, attention |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
