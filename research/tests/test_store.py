@@ -20,3 +20,18 @@ def test_add_rejects_existing_key(tmp_path):
     store = Store(tmp_path / "lib.json")
     assert store.add(make("Same Title"))
     assert not store.add(make("Same Title"))
+
+
+def test_search_matches_all_terms(tmp_path):
+    store = Store(tmp_path / "lib.json")
+    store.add(make("Residual Learning"))
+    store.add(make("Generative Models"))
+    assert [p.title for p in store.search("residual learning")] == ["Residual Learning"]
+
+
+def test_tags(tmp_path):
+    store = Store(tmp_path / "lib.json")
+    store.add(make("A paper", tags=["vision"]))
+    store.add(make("B paper", tags=["vision", "nlp"]))
+    assert store.all_tags() == {"nlp": 1, "vision": 2}
+    assert len(store.with_tag("vision")) == 2
