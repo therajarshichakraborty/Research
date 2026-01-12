@@ -33,6 +33,19 @@ def cmd_list(store: Store, args) -> int:
     return 0
 
 
+def cmd_tag(store: Store, args) -> int:
+    paper = store.get(args.key)
+    if paper is None:
+        print(f"no such paper: {args.key}", file=sys.stderr)
+        return 1
+    tags = set(paper.tags) | set(args.add)
+    tags -= set(args.remove or [])
+    paper.tags = sorted(tags)
+    store.save()
+    print(f"{paper.key}: {', '.join(paper.tags) or '(no tags)'}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -45,6 +58,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("list", help="list papers in the library")
     p.add_argument("-t", "--tag", help="only papers with this tag")
     p.set_defaults(func=cmd_list)
+    p = sub.add_parser("tag", help="add or remove tags")
+    p.add_argument("key")
+    p.add_argument("add", nargs="*")
+    p.add_argument("-r", "--remove", action="append")
+    p.set_defaults(func=cmd_tag)
     return parser
 
 
