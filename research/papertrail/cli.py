@@ -25,6 +25,14 @@ def cmd_add(store: Store, args) -> int:
     return 0
 
 
+def cmd_list(store: Store, args) -> int:
+    papers = store.with_tag(args.tag) if args.tag else list(store)
+    for p in papers:
+        authors = p.authors[0] + (" et al." if len(p.authors) > 1 else "") if p.authors else "?"
+        print(f"{p.key:<32} {p.year or '----'}  {authors:<24} {p.title}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -34,6 +42,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("files", nargs="+")
     p.add_argument("-t", "--tag", action="append", help="tag to apply to imported papers")
     p.set_defaults(func=cmd_add)
+    p = sub.add_parser("list", help="list papers in the library")
+    p.add_argument("-t", "--tag", help="only papers with this tag")
+    p.set_defaults(func=cmd_list)
     return parser
 
 
