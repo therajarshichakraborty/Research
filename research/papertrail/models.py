@@ -16,6 +16,8 @@ class Paper:
     abstract: str = ""
     tags: list[str] = field(default_factory=list)
     key: str = ""
+    status: str = "to-read"
+    added: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -28,7 +30,11 @@ class Paper:
     def __post_init__(self) -> None:
         if not self.key:
             self.key = make_key(self.authors, self.year, self.title)
+        if self.status not in STATUSES:
+            raise ValueError(f"unknown status: {self.status!r}")
 
+
+STATUSES = ("to-read", "reading", "done")
 
 _STOPWORDS = {"a", "an", "the", "on", "of", "for", "and", "in", "to", "is", "are"}
 
