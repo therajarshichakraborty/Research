@@ -25,7 +25,19 @@ pytest -q          # run the tests
 
 Requires Python 3.9+. papertrail has no runtime dependencies.
 
-## Reading log (12 papers)
+## Usage
+
+```bash
+papertrail add references.bib -t nlp     # import BibTeX entries (duplicates are skipped)
+papertrail list                          # list everything
+papertrail list -t vision                # only one tag
+papertrail tag vaswani2017attention transformers attention
+papertrail search residual learning      # keyword search
+```
+
+Use `--library PATH` to choose where the JSON library lives (default `~/.papertrail/library.json`).
+
+## Reading log (17 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -41,6 +53,11 @@ Requires Python 3.9+. papertrail has no runtime dependencies.
 | 10 | [Auto-Encoding Variational Bayes](research/notes/papers/kingma2014auto.md) | 2014 | generative |
 | 11 | [U-Net: Convolutional Networks for Biomedical Image Segmentation](research/notes/papers/ronneberger2015unet.md) | 2015 | vision, architecture |
 | 12 | [Attention Is All You Need](research/notes/papers/vaswani2017attention.md) | 2017 | nlp, transformers, attention |
+| 13 | [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](research/notes/papers/devlin2019bert.md) | 2019 | nlp, transformers, pretraining |
+| 14 | [RoBERTa: A Robustly Optimized BERT Pretraining Approach](research/notes/papers/liu2019roberta.md) | 2019 | nlp, pretraining |
+| 15 | [Language Models are Unsupervised Multitask Learners](research/notes/papers/radford2019language.md) | 2019 | nlp, llm |
+| 16 | [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](research/notes/papers/raffel2020exploring.md) | 2020 | nlp, pretraining |
+| 17 | [Language Models are Few-Shot Learners](research/notes/papers/brown2020language.md) | 2020 | nlp, llm |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
