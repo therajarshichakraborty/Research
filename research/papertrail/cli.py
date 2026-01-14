@@ -46,6 +46,15 @@ def cmd_tag(store: Store, args) -> int:
     return 0
 
 
+def cmd_search(store: Store, args) -> int:
+    results = store.search(" ".join(args.query))
+    for p in results:
+        print(f"{p.key:<32} {p.title}")
+    if not results:
+        print("no matches")
+    return 0 if results else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -63,6 +72,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("add", nargs="*")
     p.add_argument("-r", "--remove", action="append")
     p.set_defaults(func=cmd_tag)
+    p = sub.add_parser("search", help="keyword search")
+    p.add_argument("query", nargs="+")
+    p.set_defaults(func=cmd_search)
     return parser
 
 
