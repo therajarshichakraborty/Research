@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .models import STATUSES
 from .store import DEFAULT_PATH, Store
 
 
@@ -55,6 +56,17 @@ def cmd_search(store: Store, args) -> int:
     return 0 if results else 1
 
 
+def cmd_status(store: Store, args) -> int:
+    paper = store.get(args.key)
+    if paper is None:
+        print(f"no such paper: {args.key}", file=sys.stderr)
+        return 1
+    paper.status = args.status
+    store.save()
+    print(f"{paper.key} -> {paper.status}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -75,6 +87,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("search", help="keyword search")
     p.add_argument("query", nargs="+")
     p.set_defaults(func=cmd_search)
+    p = sub.add_parser("status", help="set reading status")
+    p.add_argument("key")
+    p.add_argument("status", choices=STATUSES)
+    p.set_defaults(func=cmd_status)
     return parser
 
 
