@@ -30,7 +30,8 @@ def cmd_list(store: Store, args) -> int:
     papers = store.with_tag(args.tag) if args.tag else list(store)
     for p in papers:
         authors = p.authors[0] + (" et al." if len(p.authors) > 1 else "") if p.authors else "?"
-        print(f"{p.key:<32} {p.year or '----'}  {authors:<24} {p.title}")
+        mark = {"to-read": " ", "reading": "~", "done": "x"}[p.status]
+        print(f"[{mark}] {p.key:<32} {p.year or '----'}  {authors:<24} {p.title}")
     return 0
 
 
