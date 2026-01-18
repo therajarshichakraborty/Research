@@ -14,9 +14,17 @@ def _line(p: Paper) -> str:
     return f"- {_CHECK.get(p.status, '[ ]')} **{p.title}** ({p.year or 'n.d.'}). {authors}{link}"
 
 
-def to_markdown(papers: Iterable[Paper], title: str = "Reading list") -> str:
+def to_markdown(papers: Iterable[Paper], title: str = "Reading list", by_tag: bool = False) -> str:
     papers = list(papers)
     lines = [f"# {title}", ""]
-    lines += [_line(p) for p in papers]
+    if by_tag:
+        groups: dict[str, list[Paper]] = {}
+        for p in papers:
+            for tag in p.tags or ["untagged"]:
+                groups.setdefault(tag, []).append(p)
+        for tag in sorted(groups):
+            lines += [f"## {tag}", ""] + [_line(p) for p in groups[tag]] + [""]
+    else:
+        lines += [_line(p) for p in papers]
     lines += ["", f"_{len(papers)} papers_", ""]
     return "\n".join(lines)
