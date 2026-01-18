@@ -1,0 +1,19 @@
+from papertrail.export import to_markdown
+from papertrail.models import Paper
+
+
+def test_markdown_lists_papers_with_status():
+    papers = [
+        Paper(title="Attention Is All You Need", authors=["Ashish Vaswani"], year=2017, status="done"),
+        Paper(title="Deep Residual Learning", authors=["Kaiming He"], year=2016),
+    ]
+    text = to_markdown(papers)
+    assert "- [x] **Attention Is All You Need** (2017)" in text
+    assert "- [ ] **Deep Residual Learning** (2016)" in text
+    assert "_2 papers_" in text
+
+
+def test_markdown_groups_by_tag():
+    papers = [Paper(title="ViT", authors=["A. Dosovitskiy"], year=2020, tags=["vision"])]
+    text = to_markdown(papers, by_tag=True)
+    assert "## vision" in text
