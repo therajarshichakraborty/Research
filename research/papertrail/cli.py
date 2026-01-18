@@ -68,6 +68,19 @@ def cmd_status(store: Store, args) -> int:
     return 0
 
 
+def cmd_export(store: Store, args) -> int:
+    from .export import to_markdown
+
+    papers = store.with_tag(args.tag) if args.tag else list(store)
+    text = to_markdown(papers, by_tag=args.by_tag)
+    if args.output:
+        Path(args.output).write_text(text, encoding="utf-8")
+        print(f"wrote {len(papers)} paper(s) to {args.output}")
+    else:
+        print(text)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -92,6 +105,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("key")
     p.add_argument("status", choices=STATUSES)
     p.set_defaults(func=cmd_status)
+    p = sub.add_parser("export", help="export the reading list")
+    p.add_argument("-o", "--output", help="file to write (default: stdout)")
+    p.add_argument("-t", "--tag", help="only papers with this tag")
+    p.add_argument("--by-tag", action="store_true", help="group Markdown output by tag")
+    p.set_defaults(func=cmd_export)
     return parser
 
 
