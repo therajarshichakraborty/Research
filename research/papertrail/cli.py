@@ -81,6 +81,25 @@ def cmd_export(store: Store, args) -> int:
     return 0
 
 
+def cmd_note(store: Store, args) -> int:
+    import os
+    import subprocess
+
+    from .notes import ensure_note
+
+    paper = store.get(args.key)
+    if paper is None:
+        print(f"no such paper: {args.key}", file=sys.stderr)
+        return 1
+    path = ensure_note(args.notes_dir, paper)
+    editor = os.environ.get("EDITOR")
+    if editor and not args.print_path:
+        subprocess.call([editor, str(path)])
+    else:
+        print(path)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -110,6 +129,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-t", "--tag", help="only papers with this tag")
     p.add_argument("--by-tag", action="store_true", help="group Markdown output by tag")
     p.set_defaults(func=cmd_export)
+    p = sub.add_parser("note", help="create/open the note for a paper")
+    p.add_argument("key")
+    p.add_argument("--notes-dir", type=Path, default=Path("notes/papers"))
+    p.add_argument("--print-path", action="store_true", help="print the path instead of opening $EDITOR")
+    p.set_defaults(func=cmd_note)
     return parser
 
 
