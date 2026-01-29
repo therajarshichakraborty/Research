@@ -37,7 +37,7 @@ papertrail search residual learning      # keyword search
 
 Use `--library PATH` to choose where the JSON library lives (default `~/.papertrail/library.json`).
 
-## Reading log (17 papers)
+## Reading log (24 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -58,6 +58,13 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 | 15 | [Language Models are Unsupervised Multitask Learners](research/notes/papers/radford2019language.md) | 2019 | nlp, llm |
 | 16 | [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](research/notes/papers/raffel2020exploring.md) | 2020 | nlp, pretraining |
 | 17 | [Language Models are Few-Shot Learners](research/notes/papers/brown2020language.md) | 2020 | nlp, llm |
+| 18 | [Scaling Laws for Neural Language Models](research/notes/papers/kaplan2020scaling.md) | 2020 | llm, scaling |
+| 19 | [Training Compute-Optimal Large Language Models](research/notes/papers/hoffmann2022training.md) | 2022 | llm, scaling |
+| 20 | [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](research/notes/papers/dosovitskiy2021image.md) | 2021 | vision, transformers |
+| 21 | [Learning Transferable Visual Models From Natural Language Supervision](research/notes/papers/radford2021learning.md) | 2021 | vision, multimodal |
+| 22 | [Denoising Diffusion Probabilistic Models](research/notes/papers/ho2020denoising.md) | 2020 | generative, diffusion |
+| 23 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](research/notes/papers/lewis2020retrieval.md) | 2020 | nlp, retrieval |
+| 24 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](research/notes/papers/wei2022chain.md) | 2022 | llm, prompting, reasoning |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
