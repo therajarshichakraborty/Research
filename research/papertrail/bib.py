@@ -6,6 +6,7 @@ import re
 from .models import Paper
 
 _ENTRY_START = re.compile(r"@(\w+)\s*\{\s*([^,\s]*)\s*,", re.MULTILINE)
+_IGNORED = {"comment", "preamble", "string"}
 
 
 def _find_entry_end(text: str, start: int) -> int:
@@ -25,6 +26,8 @@ def parse_entries(text: str) -> list[dict]:
     """Split BibTeX text into raw entries: ``{"type", "key", "body"}``."""
     entries = []
     for match in _ENTRY_START.finditer(text):
+        if match.group(1).lower() in _IGNORED:
+            continue
         end = _find_entry_end(text, match.end())
         entries.append({
             "type": match.group(1).lower(),
