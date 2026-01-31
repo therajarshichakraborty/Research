@@ -38,3 +38,8 @@ def test_round_trip():
     paper = load_bibtex(SAMPLE)[0]
     again = load_bibtex(paper_to_bibtex(paper))[0]
     assert again == paper
+
+
+def test_ignores_comment_blocks():
+    text = "@comment{generated, by zotero}\n" + SAMPLE
+    assert len(load_bibtex(text)) == 2
