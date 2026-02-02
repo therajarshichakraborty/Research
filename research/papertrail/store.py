@@ -30,7 +30,7 @@ class Store:
 
     def add(self, paper: Paper) -> bool:
         """Add a paper; return False if it is already in the library."""
-        if paper.key in self.papers:
+        if paper.key in self.papers or self.find_duplicate(paper):
             return False
         self.papers[paper.key] = paper
         return True
@@ -67,3 +67,17 @@ class Store:
             for tag in paper.tags:
                 counts[tag] = counts.get(tag, 0) + 1
         return dict(sorted(counts.items()))
+
+    def find_duplicate(self, paper: Paper) -> Paper | None:
+        """Return an existing paper with the same DOI or normalised title."""
+        norm = _normalise(paper.title)
+        for existing in self.papers.values():
+            if paper.doi and existing.doi and paper.doi.lower() == existing.doi.lower():
+                return existing
+            if norm and _normalise(existing.title) == norm:
+                return existing
+        return None
+
+
+def _normalise(title: str) -> str:
+    return "".join(ch for ch in title.lower() if ch.isalnum())
