@@ -35,3 +35,11 @@ def test_tags(tmp_path):
     store.add(make("B paper", tags=["vision", "nlp"]))
     assert store.all_tags() == {"nlp": 1, "vision": 2}
     assert len(store.with_tag("vision")) == 2
+
+
+def test_duplicate_detected_by_title(tmp_path):
+    store = Store(tmp_path / "lib.json")
+    store.add(make("Attention Is All You Need"))
+    dup = Paper(title="Attention is all you need!", authors=["A. Vaswani"], year=2017)
+    assert store.find_duplicate(dup) is not None
+    assert not store.add(dup)
