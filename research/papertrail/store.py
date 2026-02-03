@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date
 from pathlib import Path
 
 from .models import Paper
@@ -32,6 +33,8 @@ class Store:
         """Add a paper; return False if it is already in the library."""
         if paper.key in self.papers or self.find_duplicate(paper):
             return False
+        if not paper.added:
+            paper.added = date.today().isoformat()
         self.papers[paper.key] = paper
         return True
 
