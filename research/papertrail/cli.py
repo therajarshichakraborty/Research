@@ -100,6 +100,13 @@ def cmd_note(store: Store, args) -> int:
     return 0
 
 
+def cmd_stats(store: Store, args) -> int:
+    from .stats import format_summary, summarise
+
+    print(format_summary(summarise(store)))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -134,6 +141,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--notes-dir", type=Path, default=Path("notes/papers"))
     p.add_argument("--print-path", action="store_true", help="print the path instead of opening $EDITOR")
     p.set_defaults(func=cmd_note)
+    p = sub.add_parser("stats", help="reading statistics")
+    p.set_defaults(func=cmd_stats)
     return parser
 
 
