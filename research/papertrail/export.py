@@ -28,3 +28,9 @@ def to_markdown(papers: Iterable[Paper], title: str = "Reading list", by_tag: bo
         lines += [_line(p) for p in papers]
     lines += ["", f"_{len(papers)} papers_", ""]
     return "\n".join(lines)
+
+
+def to_bibtex(papers: Iterable[Paper]) -> str:
+    from .bib import paper_to_bibtex
+
+    return "\n\n".join(paper_to_bibtex(p) for p in papers) + "\n"
