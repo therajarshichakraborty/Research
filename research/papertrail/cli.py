@@ -69,10 +69,13 @@ def cmd_status(store: Store, args) -> int:
 
 
 def cmd_export(store: Store, args) -> int:
-    from .export import to_markdown
+    from .export import to_bibtex, to_markdown
 
     papers = store.with_tag(args.tag) if args.tag else list(store)
-    text = to_markdown(papers, by_tag=args.by_tag)
+    if args.format == "bibtex":
+        text = to_bibtex(papers)
+    else:
+        text = to_markdown(papers, by_tag=args.by_tag)
     if args.output:
         Path(args.output).write_text(text, encoding="utf-8")
         print(f"wrote {len(papers)} paper(s) to {args.output}")
@@ -135,6 +138,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-o", "--output", help="file to write (default: stdout)")
     p.add_argument("-t", "--tag", help="only papers with this tag")
     p.add_argument("--by-tag", action="store_true", help="group Markdown output by tag")
+    p.add_argument("-f", "--format", choices=("markdown", "bibtex"), default="markdown")
     p.set_defaults(func=cmd_export)
     p = sub.add_parser("note", help="create/open the note for a paper")
     p.add_argument("key")
