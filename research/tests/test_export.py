@@ -17,3 +17,11 @@ def test_markdown_groups_by_tag():
     papers = [Paper(title="ViT", authors=["A. Dosovitskiy"], year=2020, tags=["vision"])]
     text = to_markdown(papers, by_tag=True)
     assert "## vision" in text
+
+
+def test_bibtex_export_round_trips():
+    from papertrail.bib import load_bibtex
+    from papertrail.export import to_bibtex
+
+    papers = [Paper(title="LoRA", authors=["Hu, Edward J."], year=2022, venue="ICLR")]
+    assert load_bibtex(to_bibtex(papers)) == papers
