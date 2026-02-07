@@ -19,3 +19,7 @@ A deep LSTM encoder compresses the source sentence into a fixed vector and a sec
 ## Questions / follow-ups
 
 - Read Bahdanau et al. next for the attention fix.
+
+## Revisited -- after Long Short-Term Memory
+
+- The deep encoder only trains because of LSTM gating: the additive cell update (constant error carousel) avoids vanishing gradients over long sentences.
