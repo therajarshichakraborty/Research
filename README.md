@@ -6,6 +6,8 @@ It contains:
 
 1. **papertrail** -- a small, dependency-free Python CLI that tracks the papers I read (BibTeX/arXiv import, tags, reading status, notes, Markdown/BibTeX/JSON/CSV export, statistics).
 2. **My research notes** -- one Markdown note per paper, topic syntheses that compare related papers, and a weekly research log.
+3. **Experiments** -- tiny pure-Python scripts that reproduce one idea from a paper.
+
 ## Goals
 
 - Read consistently and keep short, searchable notes instead of scattered PDFs.
@@ -37,7 +39,11 @@ papertrail search residual learning      # keyword search
 
 Use `--library PATH` to choose where the JSON library lives (default `~/.papertrail/library.json`).
 
-## Reading log (24 papers)
+## Experiments
+
+[`research/experiments/`](research/experiments) holds small, dependency-free scripts -- attention, RoPE, online softmax, Adam, BPE, diffusion noise schedules, MoE routing and more. Run any of them with `python experiments/<name>.py`.
+
+## Reading log (33 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -65,6 +71,15 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 | 22 | [Denoising Diffusion Probabilistic Models](research/notes/papers/ho2020denoising.md) | 2020 | generative, diffusion |
 | 23 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](research/notes/papers/lewis2020retrieval.md) | 2020 | nlp, retrieval |
 | 24 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](research/notes/papers/wei2022chain.md) | 2022 | llm, prompting, reasoning |
+| 25 | [Training language models to follow instructions with human feedback](research/notes/papers/ouyang2022training.md) | 2022 | llm, alignment, rlhf |
+| 26 | [Constitutional AI: Harmlessness from AI Feedback](research/notes/papers/bai2022constitutional.md) | 2022 | llm, alignment |
+| 27 | [LoRA: Low-Rank Adaptation of Large Language Models](research/notes/papers/hu2022lora.md) | 2022 | llm, efficiency, fine-tuning |
+| 28 | [QLoRA: Efficient Finetuning of Quantized LLMs](research/notes/papers/dettmers2023qlora.md) | 2023 | llm, efficiency, fine-tuning |
+| 29 | [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](research/notes/papers/dao2022flashattention.md) | 2022 | transformers, efficiency, attention |
+| 30 | [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](research/notes/papers/fedus2022switch.md) | 2022 | transformers, scaling, efficiency |
+| 31 | [RoFormer: Enhanced Transformer with Rotary Position Embedding](research/notes/papers/su2024roformer.md) | 2024 | transformers, attention |
+| 32 | [LLaMA: Open and Efficient Foundation Language Models](research/notes/papers/touvron2023llama.md) | 2023 | llm, scaling |
+| 33 | [Long Short-Term Memory](research/notes/papers/hochreiter1997long.md) | 1997 | rnn, architecture |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
