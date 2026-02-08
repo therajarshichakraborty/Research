@@ -19,3 +19,7 @@ Introduces CBOW and skip-gram, two shallow log-linear models that learn word vec
 ## Questions / follow-ups
 
 - How much of the analogy behaviour is an artefact of the evaluation set?
+
+## Revisited -- after A Neural Probabilistic Language Model
+
+- word2vec keeps Bengio et al.'s learned embeddings but removes the hidden layer and the full softmax (negative sampling / hierarchical softmax).
