@@ -35,6 +35,12 @@ papertrail list                          # list everything
 papertrail list -t vision                # only one tag
 papertrail tag vaswani2017attention transformers attention
 papertrail search residual learning      # keyword search
+papertrail status he2016deep done        # to-read | reading | done
+papertrail show he2016deep               # full details
+papertrail note he2016deep               # create/open notes/papers/he2016deep.md
+papertrail export --by-tag -o reading-list.md
+papertrail export -t llm -f bibtex > llm.bib
+papertrail stats                         # progress per status, month and tag
 ```
 
 Use `--library PATH` to choose where the JSON library lives (default `~/.papertrail/library.json`).
@@ -43,7 +49,7 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 
 [`research/experiments/`](research/experiments) holds small, dependency-free scripts -- attention, RoPE, online softmax, Adam, BPE, diffusion noise schedules, MoE routing and more. Run any of them with `python experiments/<name>.py`.
 
-## Reading log (33 papers)
+## Reading log (34 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -80,6 +86,7 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 | 31 | [RoFormer: Enhanced Transformer with Rotary Position Embedding](research/notes/papers/su2024roformer.md) | 2024 | transformers, attention |
 | 32 | [LLaMA: Open and Efficient Foundation Language Models](research/notes/papers/touvron2023llama.md) | 2023 | llm, scaling |
 | 33 | [Long Short-Term Memory](research/notes/papers/hochreiter1997long.md) | 1997 | rnn, architecture |
+| 34 | [A Neural Probabilistic Language Model](research/notes/papers/bengio2003neural.md) | 2003 | nlp, embeddings |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
