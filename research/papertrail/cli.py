@@ -110,6 +110,23 @@ def cmd_stats(store: Store, args) -> int:
     return 0
 
 
+def cmd_show(store: Store, args) -> int:
+    paper = store.get(args.key)
+    if paper is None:
+        print(f"no such paper: {args.key}", file=sys.stderr)
+        return 1
+    print(paper.title)
+    print(", ".join(paper.authors))
+    print(f"{paper.venue or '-'} {paper.year or ''}".strip())
+    print(f"status: {paper.status}   tags: {', '.join(paper.tags) or '-'}")
+    if paper.doi:
+        print(f"doi: {paper.doi}")
+    if paper.abstract:
+        print()
+        print(paper.abstract)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -147,6 +164,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_note)
     p = sub.add_parser("stats", help="reading statistics")
     p.set_defaults(func=cmd_stats)
+    p = sub.add_parser("show", help="show details for one paper")
+    p.add_argument("key")
+    p.set_defaults(func=cmd_show)
     return parser
 
 
