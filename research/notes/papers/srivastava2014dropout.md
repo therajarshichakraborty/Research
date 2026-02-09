@@ -19,3 +19,7 @@ Randomly dropping units during training prevents co-adaptation and approximates 
 ## Questions / follow-ups
 
 - Why is dropout used less in modern large transformers?
+
+## Revisited -- after ImageNet Classification with Deep...
+
+- AlexNet already used dropout (p=0.5) in its fully connected layers -- one of the first large-scale demonstrations.
