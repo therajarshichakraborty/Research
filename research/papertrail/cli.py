@@ -127,6 +127,15 @@ def cmd_show(store: Store, args) -> int:
     return 0
 
 
+def cmd_remove(store: Store, args) -> int:
+    if not store.remove(args.key):
+        print(f"no such paper: {args.key}", file=sys.stderr)
+        return 1
+    store.save()
+    print(f"removed {args.key}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -167,6 +176,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("show", help="show details for one paper")
     p.add_argument("key")
     p.set_defaults(func=cmd_show)
+    p = sub.add_parser("remove", help="remove a paper from the library")
+    p.add_argument("key")
+    p.set_defaults(func=cmd_remove)
     return parser
 
 
