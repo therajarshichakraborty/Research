@@ -49,7 +49,7 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 
 [`research/experiments/`](research/experiments) holds small, dependency-free scripts -- attention, RoPE, online softmax, Adam, BPE, diffusion noise schedules, MoE routing and more. Run any of them with `python experiments/<name>.py`.
 
-## Reading log (34 papers)
+## Reading log (36 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -87,6 +87,8 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 | 32 | [LLaMA: Open and Efficient Foundation Language Models](research/notes/papers/touvron2023llama.md) | 2023 | llm, scaling |
 | 33 | [Long Short-Term Memory](research/notes/papers/hochreiter1997long.md) | 1997 | rnn, architecture |
 | 34 | [A Neural Probabilistic Language Model](research/notes/papers/bengio2003neural.md) | 2003 | nlp, embeddings |
+| 35 | [ImageNet Classification with Deep Convolutional Neural Networks](research/notes/papers/krizhevsky2012imagenet.md) | 2012 | vision, architecture |
+| 36 | [Gradient-Based Learning Applied to Document Recognition](research/notes/papers/lecun1998gradient.md) | 1998 | vision, architecture |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
