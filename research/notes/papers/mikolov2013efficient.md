@@ -23,3 +23,7 @@ Introduces CBOW and skip-gram, two shallow log-linear models that learn word vec
 ## Revisited -- after A Neural Probabilistic Language Model
 
 - word2vec keeps Bengio et al.'s learned embeddings but removes the hidden layer and the full softmax (negative sampling / hierarchical softmax).
+
+## Revisited -- after GloVe
+
+- GloVe makes the link explicit: these regularities come from log co-occurrence statistics, and skip-gram with negative sampling implicitly factorises a shifted PMI matrix.
