@@ -49,7 +49,23 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 
 [`research/experiments/`](research/experiments) holds small, dependency-free scripts -- attention, RoPE, online softmax, Adam, BPE, diffusion noise schedules, MoE routing and more. Run any of them with `python experiments/<name>.py`.
 
-## Reading log (36 papers)
+## Repository structure
+
+```text
+research/
+  papertrail/        the CLI package (models, bib, store, export, notes, stats, arxiv, cli)
+  tests/             pytest test-suite
+  notes/papers/      one note per paper, named by citation key
+  notes/topics/      syntheses comparing several papers
+  experiments/       tiny pure-Python reproductions of ideas from papers
+  log/               weekly research log
+  docs/              workflow and command reference
+  references.bib     BibTeX for every paper I have read
+  pyproject.toml     package metadata
+.github/workflows/   CI (runs the tests inside research/)
+```
+
+## Reading log (37 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -89,6 +105,7 @@ Use `--library PATH` to choose where the JSON library lives (default `~/.papertr
 | 34 | [A Neural Probabilistic Language Model](research/notes/papers/bengio2003neural.md) | 2003 | nlp, embeddings |
 | 35 | [ImageNet Classification with Deep Convolutional Neural Networks](research/notes/papers/krizhevsky2012imagenet.md) | 2012 | vision, architecture |
 | 36 | [Gradient-Based Learning Applied to Document Recognition](research/notes/papers/lecun1998gradient.md) | 1998 | vision, architecture |
+| 37 | [GloVe: Global Vectors for Word Representation](research/notes/papers/pennington2014glove.md) | 2014 | nlp, embeddings |
 ## License
 
 MIT -- see [LICENSE](LICENSE).
