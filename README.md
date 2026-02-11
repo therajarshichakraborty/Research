@@ -65,7 +65,7 @@ research/
 .github/workflows/   CI (runs the tests inside research/)
 ```
 
-## Reading log (37 papers)
+## Reading log (38 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -106,6 +106,18 @@ research/
 | 35 | [ImageNet Classification with Deep Convolutional Neural Networks](research/notes/papers/krizhevsky2012imagenet.md) | 2012 | vision, architecture |
 | 36 | [Gradient-Based Learning Applied to Document Recognition](research/notes/papers/lecun1998gradient.md) | 1998 | vision, architecture |
 | 37 | [GloVe: Global Vectors for Word Representation](research/notes/papers/pennington2014glove.md) | 2014 | nlp, embeddings |
+| 38 | [Very Deep Convolutional Networks for Large-Scale Image Recognition](research/notes/papers/simonyan2015very.md) | 2015 | vision, architecture |
+## Roadmap
+
+- [x] BibTeX import and JSON library
+- [x] Tags, reading status, search
+- [x] Markdown and BibTeX export
+- [x] Per-paper note scaffolding and statistics
+- [ ] Import directly from arXiv IDs
+- [ ] Full-text search over my notes
+- [ ] Semantic search over notes with a small embedding model
+- [ ] Next reading block: test-time compute, long-context methods, sparse autoencoders
+
 ## License
 
 MIT -- see [LICENSE](LICENSE).
