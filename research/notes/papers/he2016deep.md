@@ -19,3 +19,7 @@ Reformulates layers as learning residual functions F(x) + x, which makes network
 ## Questions / follow-ups
 
 - Residual streams are also the backbone of transformers -- think of it as an information highway.
+
+## Revisited -- after Very Deep Convolutional Networks for...
+
+- VGG-19 is the plain-network baseline ResNet compares against; ResNet-34 needs 3.6 GFLOPs vs 19.6 for VGG-19.
