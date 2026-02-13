@@ -20,3 +20,7 @@ Drops recurrence entirely: an encoder-decoder built only from multi-head self-at
 ## Questions / follow-ups
 
 - Quadratic memory -> FlashAttention; positional encodings -> RoPE.
+
+## Revisited -- after Neural Machine Translation of Rare Words...
+
+- The transformer used a shared ~37k BPE vocabulary for En-De; subword units are part of why it handles rare words well.
