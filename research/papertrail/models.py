@@ -30,6 +30,7 @@ class Paper:
     def __post_init__(self) -> None:
         if not self.key:
             self.key = make_key(self.authors, self.year, self.title)
+        self.doi = normalise_doi(self.doi)
         if self.status not in STATUSES:
             raise ValueError(f"unknown status: {self.status!r}")
 
@@ -52,3 +53,12 @@ def make_key(authors: list[str], year: int | None, title: str) -> str:
     words = [w for w in re.findall(r"[a-z0-9]+", title.lower()) if w not in _STOPWORDS]
     word = words[0] if words else "untitled"
     return f"{surname}{year or ''}{word}"
+
+
+def normalise_doi(doi: str) -> str:
+    """Strip resolver prefixes so DOIs compare equal: ``https://doi.org/10.x`` -> ``10.x``."""
+    doi = doi.strip()
+    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "doi:"):
+        if doi.lower().startswith(prefix):
+            doi = doi[len(prefix):]
+    return doi.lower()
