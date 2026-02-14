@@ -19,3 +19,7 @@ GPT-2: a 1.5B-parameter decoder-only LM trained on WebText performs many tasks z
 ## Questions / follow-ups
 
 - Staged release was an early example of thinking about misuse.
+
+## Revisited -- after Improving Language Understanding by...
+
+- GPT-1 -> GPT-2: same decoder-only recipe at ~10x scale, and the emphasis shifts from fine-tuning to zero-shot prompting.
