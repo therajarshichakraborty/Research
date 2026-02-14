@@ -20,3 +20,10 @@ def test_make_key_without_authors():
 def test_paper_round_trip():
     p = Paper(title="Adam", authors=["Diederik Kingma"], year=2014)
     assert Paper.from_dict(p.to_dict()) == p
+
+
+def test_doi_is_normalised():
+    from papertrail.models import normalise_doi
+
+    assert normalise_doi("https://doi.org/10.48550/ARXIV.1706.03762") == "10.48550/arxiv.1706.03762"
+    assert Paper(title="X", authors=[], doi="doi:10.1/ABC").doi == "10.1/abc"
