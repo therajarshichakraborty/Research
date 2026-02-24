@@ -19,3 +19,7 @@ Adaptive per-parameter learning rates from running estimates of the first and se
 ## Questions / follow-ups
 
 - Read AdamW (decoupled weight decay) -- L2 in Adam is not the same as weight decay.
+
+## Revisited -- after Decoupled Weight Decay Regularization
+
+- With Adam, L2 regularisation is not weight decay: the L2 gradient is rescaled by 1/sqrt(v). Use AdamW.
