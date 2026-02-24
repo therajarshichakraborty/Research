@@ -30,6 +30,9 @@ def cmd_list(store: Store, args) -> int:
     papers = store.with_tag(args.tag) if args.tag else list(store)
     if args.status:
         papers = [p for p in papers if p.status == args.status]
+    sort_keys = {"key": lambda p: p.key, "title": lambda p: p.title.lower(), "added": lambda p: p.added}
+    if args.sort in sort_keys:
+        papers = sorted(papers, key=sort_keys[args.sort])
     for p in papers:
         authors = p.authors[0] + (" et al." if len(p.authors) > 1 else "") if p.authors else "?"
         mark = {"to-read": " ", "reading": "~", "done": "x"}[p.status]
@@ -150,6 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("list", help="list papers in the library")
     p.add_argument("-t", "--tag", help="only papers with this tag")
     p.add_argument("-s", "--status", choices=STATUSES)
+    p.add_argument("--sort", choices=("year", "key", "title", "added"), default="year")
     p.set_defaults(func=cmd_list)
     p = sub.add_parser("tag", help="add or remove tags")
     p.add_argument("key")
