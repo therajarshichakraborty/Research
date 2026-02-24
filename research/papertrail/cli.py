@@ -141,6 +141,15 @@ def cmd_remove(store: Store, args) -> int:
     return 0
 
 
+def cmd_tags(store: Store, args) -> int:
+    counts = store.all_tags()
+    if not counts:
+        print("no tags yet")
+    for tag, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"{n:>4}  {tag}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -186,6 +195,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("remove", help="remove a paper from the library")
     p.add_argument("key")
     p.set_defaults(func=cmd_remove)
+    p = sub.add_parser("tags", help="list all tags with counts")
+    p.set_defaults(func=cmd_tags)
     return parser
 
 
