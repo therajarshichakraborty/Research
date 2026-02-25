@@ -34,3 +34,9 @@ def to_bibtex(papers: Iterable[Paper]) -> str:
     from .bib import paper_to_bibtex
 
     return "\n\n".join(paper_to_bibtex(p) for p in papers) + "\n"
+
+
+def to_json(papers: Iterable[Paper]) -> str:
+    import json
+
+    return json.dumps([p.to_dict() for p in papers], indent=2, ensure_ascii=False) + "\n"
