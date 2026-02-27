@@ -40,3 +40,16 @@ def to_json(papers: Iterable[Paper]) -> str:
     import json
 
     return json.dumps([p.to_dict() for p in papers], indent=2, ensure_ascii=False) + "\n"
+
+
+def to_csv(papers: Iterable[Paper]) -> str:
+    import csv
+    import io
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(["key", "title", "authors", "year", "venue", "status", "tags", "doi"])
+    for p in papers:
+        writer.writerow([p.key, p.title, "; ".join(p.authors), p.year or "", p.venue, p.status,
+                         " ".join(p.tags), p.doi])
+    return buf.getvalue()
