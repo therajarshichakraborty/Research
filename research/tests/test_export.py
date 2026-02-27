@@ -25,3 +25,12 @@ def test_bibtex_export_round_trips():
 
     papers = [Paper(title="LoRA", authors=["Hu, Edward J."], year=2022, venue="ICLR")]
     assert load_bibtex(to_bibtex(papers)) == papers
+
+
+def test_json_export():
+    import json
+
+    from papertrail.export import to_json
+
+    data = json.loads(to_json([Paper(title="ViT", authors=["A"], year=2021)]))
+    assert data[0]["key"] == "a2021vit"
