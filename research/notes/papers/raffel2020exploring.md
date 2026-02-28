@@ -19,3 +19,7 @@ T5 casts every NLP task as text-to-text and runs a large systematic study of obj
 ## Questions / follow-ups
 
 - The ablation tables are a great reference -- reuse them when designing experiments.
+
+## Revisited -- after BART
+
+- BART and T5 are both denoising encoder-decoders; BART uses richer corruptions (text infilling, sentence permutation).
