@@ -65,7 +65,7 @@ research/
 .github/workflows/   CI (runs the tests inside research/)
 ```
 
-## Reading log (38 papers)
+## Reading log (48 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -107,6 +107,16 @@ research/
 | 36 | [Gradient-Based Learning Applied to Document Recognition](research/notes/papers/lecun1998gradient.md) | 1998 | vision, architecture |
 | 37 | [GloVe: Global Vectors for Word Representation](research/notes/papers/pennington2014glove.md) | 2014 | nlp, embeddings |
 | 38 | [Very Deep Convolutional Networks for Large-Scale Image Recognition](research/notes/papers/simonyan2015very.md) | 2015 | vision, architecture |
+| 39 | [Going Deeper with Convolutions](research/notes/papers/szegedy2015going.md) | 2015 | vision, architecture |
+| 40 | [Neural Machine Translation of Rare Words with Subword Units](research/notes/papers/sennrich2016neural.md) | 2016 | nlp, tokenization |
+| 41 | [Improving Language Understanding by Generative Pre-Training](research/notes/papers/radford2018improving.md) | 2018 | nlp, llm, pretraining |
+| 42 | [Deep Contextualized Word Representations](research/notes/papers/peters2018deep.md) | 2018 | nlp, embeddings, pretraining |
+| 43 | [SGDR: Stochastic Gradient Descent with Warm Restarts](research/notes/papers/loshchilov2017sgdr.md) | 2017 | optimization |
+| 44 | [Decoupled Weight Decay Regularization](research/notes/papers/loshchilov2019decoupled.md) | 2019 | optimization, regularization |
+| 45 | [Parameter-Efficient Transfer Learning for NLP](research/notes/papers/houlsby2019parameter.md) | 2019 | nlp, fine-tuning, efficiency |
+| 46 | [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](research/notes/papers/shazeer2017outrageously.md) | 2017 | scaling, efficiency |
+| 47 | [BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension](research/notes/papers/lewis2020bart.md) | 2020 | nlp, pretraining |
+| 48 | [ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators](research/notes/papers/clark2020electra.md) | 2020 | nlp, pretraining, efficiency |
 ## Roadmap
 
 - [x] BibTeX import and JSON library
