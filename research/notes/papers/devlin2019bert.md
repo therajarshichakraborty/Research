@@ -19,3 +19,7 @@ Pre-trains a bidirectional transformer encoder with masked language modelling an
 ## Questions / follow-ups
 
 - RoBERTa shows NSP is not needed.
+
+## Revisited -- after ELECTRA
+
+- MLM only learns from the ~15% masked positions; ELECTRA's replaced-token detection learns from all of them and is much more compute-efficient.
