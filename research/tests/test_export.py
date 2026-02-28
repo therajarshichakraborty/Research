@@ -34,3 +34,11 @@ def test_json_export():
 
     data = json.loads(to_json([Paper(title="ViT", authors=["A"], year=2021)]))
     assert data[0]["key"] == "a2021vit"
+
+
+def test_csv_export_has_header_and_rows():
+    from papertrail.export import to_csv
+
+    rows = to_csv([Paper(title="Adam, revisited", authors=["D. Kingma", "J. Ba"], year=2015)]).splitlines()
+    assert rows[0].startswith("key,title,authors")
+    assert '"Adam, revisited"' in rows[1]
