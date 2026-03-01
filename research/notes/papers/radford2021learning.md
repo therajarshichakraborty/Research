@@ -19,3 +19,7 @@ CLIP trains image and text encoders contrastively on 400M image-caption pairs, e
 ## Questions / follow-ups
 
 - CLIP text encoders are used to condition text-to-image diffusion models.
+
+## Revisited -- after A Simple Framework for Contrastive Learning...
+
+- CLIP's objective is SimCLR-style InfoNCE applied across modalities; both rely on large batches for many negatives.
