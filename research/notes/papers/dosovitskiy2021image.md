@@ -19,3 +19,7 @@ ViT splits an image into 16x16 patches, embeds them linearly and feeds them to a
 ## Questions / follow-ups
 
 - DeiT shows how to train ViTs data-efficiently with distillation.
+
+## Revisited -- after Swin Transformer
+
+- Swin re-introduces locality and hierarchy (shifted windows, patch merging) and gets linear cost in image size.
