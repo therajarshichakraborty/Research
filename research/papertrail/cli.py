@@ -154,6 +154,26 @@ def cmd_tags(store: Store, args) -> int:
     return 0
 
 
+def cmd_add_arxiv(store: Store, args) -> int:
+    from .arxiv import fetch, parse_arxiv_id
+
+    added = 0
+    for raw in args.ids:
+        arxiv_id = parse_arxiv_id(raw)
+        paper = fetch(arxiv_id) if arxiv_id else None
+        if paper is None:
+            print(f"could not resolve: {raw}", file=sys.stderr)
+            continue
+        paper.tags = sorted(set(args.tag or []))
+        if store.add(paper):
+            added += 1
+            print(f"added {paper.key}: {paper.title}")
+        else:
+            print(f"skip: {paper.key} already in library")
+    store.save()
+    return 0 if added else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -201,6 +221,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_remove)
     p = sub.add_parser("tags", help="list all tags with counts")
     p.set_defaults(func=cmd_tags)
+    p = sub.add_parser("add-arxiv", help="import papers by arXiv ID or URL")
+    p.add_argument("ids", nargs="+")
+    p.add_argument("-t", "--tag", action="append")
+    p.set_defaults(func=cmd_add_arxiv)
     return parser
 
 
