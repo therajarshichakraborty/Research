@@ -19,3 +19,7 @@ Learns to reverse a fixed Gaussian noising process; a simplified noise-predictio
 ## Questions / follow-ups
 
 - Sampling needs ~1000 steps -> DDIM and distillation for speed.
+
+## Revisited -- after Denoising Diffusion Implicit Models
+
+- DDIM samples the same trained model in 10-50 deterministic steps instead of 1000 stochastic ones.
