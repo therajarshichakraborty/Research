@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .models import Paper
 
-DEFAULT_PATH = Path.home() / ".papertrail" / "library.json"
+DEFAULT_PATH = Path(os.environ.get("PAPERTRAIL_LIBRARY", Path.home() / ".papertrail" / "library.json"))
 
 
 class Store:
