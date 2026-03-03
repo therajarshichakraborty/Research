@@ -81,6 +81,15 @@ class Store:
                 return existing
         return None
 
+    def rename(self, old: str, new: str) -> bool:
+        """Change a citation key; fails if ``old`` is missing or ``new`` is already taken."""
+        if old not in self.papers or new in self.papers:
+            return False
+        paper = self.papers.pop(old)
+        paper.key = new
+        self.papers[new] = paper
+        return True
+
 
 def _normalise(title: str) -> str:
     return "".join(ch for ch in title.lower() if ch.isalnum())
