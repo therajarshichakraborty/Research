@@ -19,3 +19,7 @@ A symmetric encoder-decoder with skip connections between matching resolutions, 
 ## Questions / follow-ups
 
 - U-Net is the standard denoiser backbone in diffusion models (Ho et al., 2020).
+
+## Revisited -- after High-Resolution Image Synthesis with Latent...
+
+- Latent diffusion keeps the U-Net but runs it on autoencoder latents and adds cross-attention for text conditioning.
