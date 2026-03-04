@@ -43,3 +43,11 @@ def test_duplicate_detected_by_title(tmp_path):
     dup = Paper(title="Attention is all you need!", authors=["A. Vaswani"], year=2017)
     assert store.find_duplicate(dup) is not None
     assert not store.add(dup)
+
+
+def test_rename(tmp_path):
+    store = Store(tmp_path / "lib.json")
+    store.add(make("Residual Learning"))
+    assert store.rename("doe2020residual", "he2016deep")
+    assert store.get("he2016deep").key == "he2016deep"
+    assert not store.rename("missing", "x")
