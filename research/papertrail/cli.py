@@ -174,6 +174,15 @@ def cmd_add_arxiv(store: Store, args) -> int:
     return 0 if added else 1
 
 
+def cmd_rename(store: Store, args) -> int:
+    if not store.rename(args.old, args.new):
+        print(f"cannot rename {args.old} -> {args.new}", file=sys.stderr)
+        return 1
+    store.save()
+    print(f"renamed {args.old} -> {args.new}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -225,6 +234,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("ids", nargs="+")
     p.add_argument("-t", "--tag", action="append")
     p.set_defaults(func=cmd_add_arxiv)
+    p = sub.add_parser("rename", help="change a paper's citation key")
+    p.add_argument("old")
+    p.add_argument("new")
+    p.set_defaults(func=cmd_rename)
     return parser
 
 
