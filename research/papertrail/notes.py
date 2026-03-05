@@ -37,3 +37,14 @@ def ensure_note(notes_dir: Path, paper: Paper) -> Path:
             key=paper.key,
         ), encoding="utf-8")
     return path
+
+
+def search_notes(notes_dir: Path, query: str) -> list[tuple[Path, int, str]]:
+    """Case-insensitive search over all notes; returns (path, line number, line)."""
+    hits = []
+    needle = query.lower()
+    for path in sorted(Path(notes_dir).rglob("*.md")):
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if needle in line.lower():
+                hits.append((path, n, line.strip()))
+    return hits
