@@ -19,3 +19,7 @@ Combines a dense retriever (DPR) over Wikipedia with a BART generator, marginali
 ## Questions / follow-ups
 
 - Relevant for my own literature-search tooling: retrieval over my notes.
+
+## Revisited -- after Dense Passage Retrieval for Open-Domain...
+
+- RAG's retriever is DPR: a BERT bi-encoder trained with in-batch negatives, much better than BM25 for top-20 recall.
