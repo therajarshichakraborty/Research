@@ -19,3 +19,7 @@ Few-shot exemplars that include intermediate reasoning steps substantially impro
 ## Questions / follow-ups
 
 - Self-consistency (sample many chains, majority vote) is the natural next read.
+
+## Revisited -- after Self-Consistency Improves Chain of Thought...
+
+- Self-consistency: sample many chains and majority-vote the final answer -- large gains on GSM8K with no training.
