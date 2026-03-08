@@ -183,6 +183,15 @@ def cmd_rename(store: Store, args) -> int:
     return 0
 
 
+def cmd_grep(store: Store, args) -> int:
+    from .notes import search_notes
+
+    hits = search_notes(args.notes_dir, " ".join(args.query))
+    for path, n, line in hits:
+        print(f"{path}:{n}: {line}")
+    return 0 if hits else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="papertrail", description="Track the papers you read.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -238,6 +247,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("old")
     p.add_argument("new")
     p.set_defaults(func=cmd_rename)
+    p = sub.add_parser("grep", help="search inside your notes")
+    p.add_argument("query", nargs="+")
+    p.add_argument("--notes-dir", type=Path, default=Path("notes"))
+    p.set_defaults(func=cmd_grep)
     return parser
 
 
