@@ -17,3 +17,10 @@ def test_summary_counts():
 
 def test_empty_library():
     assert format_summary(summarise([])).startswith("papers: 0")
+
+
+def test_longest_streak():
+    from papertrail.stats import longest_streak
+
+    assert longest_streak(["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-07", ""]) == 3
+    assert longest_streak([]) == 0
