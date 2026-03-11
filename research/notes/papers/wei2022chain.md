@@ -23,3 +23,7 @@ Few-shot exemplars that include intermediate reasoning steps substantially impro
 ## Revisited -- after Self-Consistency Improves Chain of Thought...
 
 - Self-consistency: sample many chains and majority-vote the final answer -- large gains on GSM8K with no training.
+
+## Revisited -- after ReAct
+
+- ReAct grounds chain-of-thought by interleaving actions (search, lookup) with reasoning, which reduces hallucinated facts.
