@@ -43,3 +43,8 @@ def test_round_trip():
 def test_ignores_comment_blocks():
     text = "@comment{generated, by zotero}\n" + SAMPLE
     assert len(load_bibtex(text)) == 2
+
+
+def test_misc_entries_use_howpublished():
+    text = "@misc{radford2019language,\n  title = {GPT-2},\n  howpublished = {OpenAI blog},\n  year = {2019}\n}"
+    assert load_bibtex(text)[0].venue == "OpenAI blog"
