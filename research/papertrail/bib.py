@@ -90,7 +90,7 @@ def entry_to_paper(entry: dict) -> Paper:
         title=f.get("title", ""),
         authors=_split_authors(f.get("author", "")),
         year=int(year) if year.isdigit() else None,
-        venue=f.get("journal") or f.get("booktitle") or "",
+        venue=f.get("journal") or f.get("booktitle") or f.get("howpublished") or f.get("publisher") or "",
         doi=f.get("doi", ""),
         url=f.get("url", ""),
         abstract=f.get("abstract", ""),
