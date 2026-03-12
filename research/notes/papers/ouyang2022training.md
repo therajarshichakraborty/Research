@@ -19,3 +19,7 @@ InstructGPT: supervised fine-tuning on demonstrations, a reward model from human
 ## Questions / follow-ups
 
 - Whose preferences are being aligned to? The labeler pool section is worth re-reading.
+
+## Revisited -- after Proximal Policy Optimization Algorithms
+
+- The RL step is PPO's clipped objective plus a per-token KL penalty to the SFT policy, which keeps the model close to its starting point.
