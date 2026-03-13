@@ -74,7 +74,7 @@ def parse_fields(body: str) -> dict[str, str]:
         if not m:
             break
         value, i = _read_value(body, m.end())
-        clean = value.replace("{", "").replace("}", "")
+        clean = _decode_latex(value).replace("{", "").replace("}", "")
         fields[m.group(1).lower()] = " ".join(clean.split())
     return fields
 
@@ -117,3 +117,21 @@ def paper_to_bibtex(paper: Paper, entry_type: str = "article") -> str:
             lines.append(f"  {name} = {{{value}}},")
     lines.append("}")
     return "\n".join(lines)
+
+
+_ACCENTS = {
+    '\\"': {"a": "ä", "o": "ö", "u": "ü", "e": "ë", "i": "ï", "A": "Ä", "O": "Ö", "U": "Ü"},
+    "\\'": {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú", "E": "É"},
+    "\\`": {"a": "à", "e": "è", "o": "ò", "u": "ù"},
+    "\\~": {"n": "ñ", "a": "ã", "o": "õ"},
+    "\\^": {"a": "â", "e": "ê", "o": "ô", "i": "î", "u": "û"},
+}
+_ACCENT_RE = re.compile(r"\{?\\([\"'`~^])\{?([A-Za-z])\}?\}?")
+
+
+def _decode_latex(value: str) -> str:
+    """Turn common LaTeX accent macros such as {\\"o} and {\\'e} into Unicode characters."""
+    def repl(m: re.Match) -> str:
+        return _ACCENTS.get("\\" + m.group(1), {}).get(m.group(2), m.group(0))
+
+    return _ACCENT_RE.sub(repl, value)
