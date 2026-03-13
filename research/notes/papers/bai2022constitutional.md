@@ -19,3 +19,7 @@ Uses a short list of written principles to have the model critique and revise it
 ## Questions / follow-ups
 
 - Compare the cost and controllability vs. human-label RLHF.
+
+## Revisited -- after Deep Reinforcement Learning from Human...
+
+- The preference-model structure comes from Christiano et al. (2017); CAI replaces the human labeller with the model guided by principles.
