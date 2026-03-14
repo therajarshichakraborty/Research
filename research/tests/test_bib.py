@@ -48,3 +48,8 @@ def test_ignores_comment_blocks():
 def test_misc_entries_use_howpublished():
     text = "@misc{radford2019language,\n  title = {GPT-2},\n  howpublished = {OpenAI blog},\n  year = {2019}\n}"
     assert load_bibtex(text)[0].venue == "OpenAI blog"
+
+
+def test_latex_accents_are_decoded():
+    fields = parse_fields(" author = {Schmidhuber, J{\\\"u}rgen and Ram{\\'o}n, Jos{\\'e}},\n")
+    assert fields["author"] == "Schmidhuber, Jürgen and Ramón, José"
