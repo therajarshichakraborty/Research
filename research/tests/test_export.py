@@ -42,3 +42,9 @@ def test_csv_export_has_header_and_rows():
     rows = to_csv([Paper(title="Adam, revisited", authors=["D. Kingma", "J. Ba"], year=2015)]).splitlines()
     assert rows[0].startswith("key,title,authors")
     assert '"Adam, revisited"' in rows[1]
+
+
+def test_markdown_export_of_fixture_library(sample_papers):
+    text = to_markdown(sample_papers, by_tag=True)
+    assert text.count("## ") == 3
+    assert "[~] **LoRA**" in text
