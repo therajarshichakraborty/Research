@@ -65,7 +65,7 @@ research/
 .github/workflows/   CI (runs the tests inside research/)
 ```
 
-## Reading log (48 papers)
+## Reading log (60 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -117,6 +117,18 @@ research/
 | 46 | [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](research/notes/papers/shazeer2017outrageously.md) | 2017 | scaling, efficiency |
 | 47 | [BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension](research/notes/papers/lewis2020bart.md) | 2020 | nlp, pretraining |
 | 48 | [ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators](research/notes/papers/clark2020electra.md) | 2020 | nlp, pretraining, efficiency |
+| 49 | [A Simple Framework for Contrastive Learning of Visual Representations](research/notes/papers/chen2020simple.md) | 2020 | vision, self-supervised |
+| 50 | [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](research/notes/papers/liu2021swin.md) | 2021 | vision, transformers |
+| 51 | [Masked Autoencoders Are Scalable Vision Learners](research/notes/papers/he2022masked.md) | 2022 | vision, self-supervised, transformers |
+| 52 | [Denoising Diffusion Implicit Models](research/notes/papers/song2021denoising.md) | 2021 | generative, diffusion |
+| 53 | [High-Resolution Image Synthesis with Latent Diffusion Models](research/notes/papers/rombach2022high.md) | 2022 | generative, diffusion, multimodal |
+| 54 | [Dense Passage Retrieval for Open-Domain Question Answering](research/notes/papers/karpukhin2020dense.md) | 2020 | nlp, retrieval |
+| 55 | [Self-Consistency Improves Chain of Thought Reasoning in Language Models](research/notes/papers/wang2023self.md) | 2023 | llm, prompting, reasoning |
+| 56 | [ReAct: Synergizing Reasoning and Acting in Language Models](research/notes/papers/yao2023react.md) | 2023 | llm, agents, reasoning |
+| 57 | [Toolformer: Language Models Can Teach Themselves to Use Tools](research/notes/papers/schick2023toolformer.md) | 2023 | llm, agents |
+| 58 | [Proximal Policy Optimization Algorithms](research/notes/papers/schulman2017proximal.md) | 2017 | rl, optimization |
+| 59 | [Deep Reinforcement Learning from Human Preferences](research/notes/papers/christiano2017deep.md) | 2017 | rl, alignment, rlhf |
+| 60 | [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](research/notes/papers/rafailov2023direct.md) | 2023 | llm, alignment, rlhf |
 ## Roadmap
 
 - [x] BibTeX import and JSON library
