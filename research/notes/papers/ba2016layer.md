@@ -19,3 +19,7 @@ Normalises across the features of a single example rather than across the batch,
 ## Questions / follow-ups
 
 - Look at RMSNorm, which drops the mean-centring.
+
+## Revisited -- after Root Mean Square Layer Normalization
+
+- RMSNorm drops the mean subtraction and keeps only rescaling: cheaper and just as good, which is why LLaMA uses it.
