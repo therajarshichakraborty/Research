@@ -20,6 +20,9 @@ dev = ["pytest>=7"]
 [tool.setuptools]
 packages = ["papertrail"]
 
+[tool.setuptools.package-data]
+papertrail = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
