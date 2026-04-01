@@ -17,3 +17,9 @@ Tiny, dependency-free Python scripts. Each one reproduces a single idea from a p
 | [`beam_search.py`](beam_search.py) | greedy decoding vs beam search on a toy language model |
 | [`lr_schedule.py`](lr_schedule.py) | linear warm-up + cosine decay learning-rate schedule |
 | [`diffusion_forward.py`](diffusion_forward.py) | the DDPM forward noising process and its closed form |
+| [`chinchilla.py`](chinchilla.py) | compute-optimal parameters and tokens for a FLOP budget |
+| [`lora_params.py`](lora_params.py) | trainable parameters of LoRA vs full fine-tuning |
+| [`online_softmax.py`](online_softmax.py) | FlashAttention's streaming softmax equals the exact result |
+| [`moe_routing.py`](moe_routing.py) | top-1 expert routing, capacity and load-balancing loss |
+| [`rope.py`](rope.py) | rotary embeddings make q.k depend only on relative position |
+| [`kv_cache.py`](kv_cache.py) | KV-cache memory per token and per batch |
