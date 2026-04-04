@@ -12,5 +12,9 @@
 | [`export`](export.md) | Export the library as Markdown or BibTeX. |
 | [`stats`](stats.md) | Reading statistics: totals per status, papers added per month, top tags. |
 | [`remove`](remove.md) | Delete a paper from the library. |
+| [`tags`](tags.md) | List tags with counts. |
+| [`rename`](rename.md) | Change a citation key. |
+| [`grep`](grep.md) | Search inside notes. |
+| [`add-arxiv`](add-arxiv.md) | Import by arXiv ID or URL. |
 
 Global options: `--library PATH`, `--version`.
