@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use papertrail or these notes, please cite them as below."
+title: "research: papertrail and machine-learning reading notes"
+authors:
+  - family-names: Chakraborty
+    given-names: Rajarshi
+license: MIT
