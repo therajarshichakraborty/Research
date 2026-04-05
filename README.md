@@ -45,6 +45,8 @@ papertrail stats                         # progress per status, month and tag
 
 Use `--library PATH` to choose where the JSON library lives (default `~/.papertrail/library.json`).
 
+Full command reference: [research/docs/commands](research/docs/commands/README.md).
+
 ## Experiments
 
 [`research/experiments/`](research/experiments) holds small, dependency-free scripts -- attention, RoPE, online softmax, Adam, BPE, diffusion noise schedules, MoE routing and more. Run any of them with `python experiments/<name>.py`.
@@ -65,7 +67,7 @@ research/
 .github/workflows/   CI (runs the tests inside research/)
 ```
 
-## Reading log (60 papers)
+## Reading log (65 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -129,6 +131,11 @@ research/
 | 58 | [Proximal Policy Optimization Algorithms](research/notes/papers/schulman2017proximal.md) | 2017 | rl, optimization |
 | 59 | [Deep Reinforcement Learning from Human Preferences](research/notes/papers/christiano2017deep.md) | 2017 | rl, alignment, rlhf |
 | 60 | [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](research/notes/papers/rafailov2023direct.md) | 2023 | llm, alignment, rlhf |
+| 61 | [Root Mean Square Layer Normalization](research/notes/papers/zhang2019root.md) | 2019 | normalization, efficiency |
+| 62 | [GLU Variants Improve Transformer](research/notes/papers/shazeer2020glu.md) | 2020 | transformers, architecture |
+| 63 | [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](research/notes/papers/gu2023mamba.md) | 2023 | architecture, efficiency, ssm |
+| 64 | [Efficient Memory Management for Large Language Model Serving with PagedAttention](research/notes/papers/kwon2023efficient.md) | 2023 | llm, systems, efficiency |
+| 65 | [A Mathematical Framework for Transformer Circuits](research/notes/papers/elhage2021mathematical.md) | 2021 | interpretability, transformers |
 ## Roadmap
 
 - [x] BibTeX import and JSON library
