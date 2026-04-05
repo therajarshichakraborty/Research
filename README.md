@@ -41,9 +41,14 @@ papertrail note he2016deep               # create/open notes/papers/he2016deep.m
 papertrail export --by-tag -o reading-list.md
 papertrail export -t llm -f bibtex > llm.bib
 papertrail stats                         # progress per status, month and tag
+papertrail add-arxiv 2106.09685 -t llm   # import straight from arXiv
+papertrail list -s reading --sort title  # filter and sort
+papertrail tags                          # tag counts
+papertrail grep induction heads          # full-text search in notes
+papertrail export -f csv -o library.csv
 ```
 
-Use `--library PATH` to choose where the JSON library lives (default `~/.papertrail/library.json`).
+Use `--library PATH` (or `PAPERTRAIL_LIBRARY`) to choose where the JSON library lives (default `~/.papertrail/library.json`).
 
 Full command reference: [research/docs/commands](research/docs/commands/README.md).
 
@@ -67,7 +72,7 @@ research/
 .github/workflows/   CI (runs the tests inside research/)
 ```
 
-## Reading log (65 papers)
+## Reading log (66 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -136,14 +141,15 @@ research/
 | 63 | [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](research/notes/papers/gu2023mamba.md) | 2023 | architecture, efficiency, ssm |
 | 64 | [Efficient Memory Management for Large Language Model Serving with PagedAttention](research/notes/papers/kwon2023efficient.md) | 2023 | llm, systems, efficiency |
 | 65 | [A Mathematical Framework for Transformer Circuits](research/notes/papers/elhage2021mathematical.md) | 2021 | interpretability, transformers |
+| 66 | [In-context Learning and Induction Heads](research/notes/papers/olsson2022context.md) | 2022 | interpretability, llm |
 ## Roadmap
 
 - [x] BibTeX import and JSON library
 - [x] Tags, reading status, search
 - [x] Markdown and BibTeX export
 - [x] Per-paper note scaffolding and statistics
-- [ ] Import directly from arXiv IDs
-- [ ] Full-text search over my notes
+- [x] Import directly from arXiv IDs
+- [x] Full-text search over my notes
 - [ ] Semantic search over notes with a small embedding model
 - [ ] Next reading block: test-time compute, long-context methods, sparse autoencoders
 
