@@ -72,7 +72,7 @@ research/
 .github/workflows/   CI (runs the tests inside research/)
 ```
 
-## Reading log (66 papers)
+## Reading log (67 papers)
 
 | # | Paper | Year | Topics |
 |---|---|---|---|
@@ -142,6 +142,7 @@ research/
 | 64 | [Efficient Memory Management for Large Language Model Serving with PagedAttention](research/notes/papers/kwon2023efficient.md) | 2023 | llm, systems, efficiency |
 | 65 | [A Mathematical Framework for Transformer Circuits](research/notes/papers/elhage2021mathematical.md) | 2021 | interpretability, transformers |
 | 66 | [In-context Learning and Induction Heads](research/notes/papers/olsson2022context.md) | 2022 | interpretability, llm |
+| 67 | [The Power of Scale for Parameter-Efficient Prompt Tuning](research/notes/papers/lester2021power.md) | 2021 | llm, fine-tuning, efficiency |
 ## Roadmap
 
 - [x] BibTeX import and JSON library
