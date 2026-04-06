@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Added
+- `add-arxiv`: import papers by arXiv ID or URL.
+- `tags`, `rename` and `grep` (full-text search in notes) commands.
+- `list --status` and `list --sort`.
+- JSON and CSV export formats.
+- Longest reading streak in `stats`.
+- `PAPERTRAIL_LIBRARY` environment variable.
+- `py.typed` marker.
+
+### Fixed
+- DOIs are normalised (resolver prefixes stripped, lower-cased).
+- LaTeX accents in BibTeX fields are decoded; `@misc` entries get a venue.
+
 ## [0.2.0]
 
 ### Added
